@@ -20,7 +20,7 @@ public class Answers
         {
             foreach (Entry entry in _entries)
             {
-                outputFile.WriteLine($"{entry._date}|{entry._entry}|{entry._answer}");
+                outputFile.WriteLine($"{entry._date}|{entry._time}|{entry._entry}|{entry._answer}");
             }
         }
     }
@@ -37,8 +37,9 @@ public class Answers
 
             Entry entry = new Entry();
             entry._date = parts[0];
-            entry._entry = parts[1];
-            entry._answer = parts[2];
+            entry._time = parts[1];
+            entry._entry = parts[2];
+            entry._answer = parts[3];
 
             _entries.Add(entry);
         }

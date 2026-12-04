@@ -56,6 +56,7 @@ class Program
                 Entry entry = new Entry();
 
                 entry._date = DateTime.Now.ToShortDateString();
+                entry._time = DateTime.Now.ToString("HH:mm:ss");
                 entry._entry = Entries;
                 entry._answer = answer;
 

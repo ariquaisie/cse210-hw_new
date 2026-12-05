@@ -2,38 +2,43 @@ class Word
 {
     private string _word;
     private bool _hidden;
+
     public Word(string word)
     {
         _word = word;
         _hidden = false;
     }
-    public void Hide()
-    {
-        _hidden = true;
-    }
+
     public bool IsHidden()
     {
         return _hidden;
     }
 
-    public void Display()
+    public void Hide()
     {
-        Console.Write($"{GetWordString()} ");
+        _hidden = true;
     }
+
     public string GetWordString()
     {
         string returnString = "";
-        if (_hidden)
+        if(_hidden)
         {
-            for(int i = 0; i< _word.Length; i++)
+            // for(int i = 0; i < _word.Length; i++)
+            foreach(char c in _word)
             {
-                returnString += "_";
+                returnString += '_';
             }
         }
         else
         {
-            returnString =_word;
+            returnString = _word;
         }
         return returnString;
+    }
+
+    public void Display()
+    {
+        Console.Write($"{GetWordString()} ");
     }
 }

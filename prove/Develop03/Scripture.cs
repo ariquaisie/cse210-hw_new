@@ -1,43 +1,79 @@
-using System.ComponentModel;
-
+using System;
+using System.Collections.Generic;
 class Scripture
 {
-    List<Word> _words;
-    // TODO: add scripture refence
+    private List<Word> _words;
+     private ScriptureReference _reference;
 
     public Scripture(string bookName, int chapter, int verse, string text)
     {
-        // TODO
-        _words = ConvertToWords(text);
+        _reference = new ScriptureReference(bookName, chapter, verse);
+        _words = ConvertToWordList(text);
     }
-    public Scripture(string bookName, int chapter, int startVerse, int endVerse, string text)
+    public Scripture (string bookName, int chapter, int startVerse, int endVerse, string text)
     {
-        // TODO
+        _reference = new ScriptureReference(bookName, chapter, startVerse, endVerse);
+        _words = ConvertToWordList(text);
     }
-
     public void ShowScripture()
     {
-        foreach(Word word in _words)
+        Console.WriteLine(_reference.GetScriptureReference());
+
+        foreach (Word word in _words)
         {
             word.Display();
         }
+
+        Console.WriteLine();
     }
-
-    /***************************************************************
-    * ConvertToWords will convert the paragraph that is in the text parameter to
-    * a list of words. This list of words is returned.
-    */
-    private List<Word> ConvertToWords(string text)
+    public void HideRandomWords()
     {
-        List<Word> tempWords = new List<Word>();
+        Random random = new Random();
+        List<Word> visibleWords = new List<Word>();
 
-        string[] words = text.Split(' ');
-        foreach(string word in words)
+        foreach (Word word in _words)
         {
-            Word tempWord = new Word(word);
-            tempWords.Add(tempWord);
+            if (!word.IsHidden())
+            {
+                visibleWords.Add(word);
+            }
+        }
+        int wordsToHide = Math.Min(3, visibleWords.Count);
+        for (int i = 0; i < wordsToHide; i++)
+        {
+            int index = random.Next(visibleWords.Count);
+            visibleWords[index].Hide();
+            visibleWords.RemoveAt(index);
+        }
+    }
+    public bool AllWordsHidden()
+    {
+        foreach (Word word in _words)
+        {
+            if (!word.IsHidden())
+            {
+                return false;
+            }
         }
 
-        return tempWords;
+        return true;
     }
+    /***************************************************************
+    * ConvertToWordList() - this method will recieve a string parmater,
+    * which is a paragraph of text.  It will split that text into words
+    * and add those words to a List<word> and return the list
+    *****************************************************************/
+    private List<Word> ConvertToWordList(string text)
+    {
+        List<Word> tempWordList = new List<Word>();
+        string[] tempWords = text.Split(' ');
+        foreach(string w in tempWords)
+        {
+            Word tempWord = new Word(w);
+            tempWordList.Add(tempWord);
+        }
+
+        return tempWordList;
+    }
+
 }

@@ -26,7 +26,7 @@ class Scripture
 
         Console.WriteLine();
     }
-    public void HideRandomWords()
+    public void HideRandomWords(int number)
     {
         Random random = new Random();
         List<Word> visibleWords = new List<Word>();
@@ -38,7 +38,7 @@ class Scripture
                 visibleWords.Add(word);
             }
         }
-        int wordsToHide = Math.Min(3, visibleWords.Count);
+        int wordsToHide = Math.Min(number, visibleWords.Count);
         for (int i = 0; i < wordsToHide; i++)
         {
             int index = random.Next(visibleWords.Count);

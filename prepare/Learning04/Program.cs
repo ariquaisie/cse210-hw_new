@@ -5,8 +5,8 @@ class Program
 {
     static void Main(string[] args)
     {
-        Assignment a1 = new Assignment("Aba", "Drawing");
-        Console.WriteLine(a1.GetSummary());
+        //Assignment a1 = new Assignment("Aba", "Drawing");
+        //Console.WriteLine(a1.GetSummary());
 
         MathAssignment a2 = new MathAssignment("Jess","Derivatives","Book 5: Calculating","Find the derivative of 58c.");
         Console.WriteLine(a2.GetSummary());

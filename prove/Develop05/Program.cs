@@ -4,9 +4,33 @@ using System.IO;
 
 class Program
 {
+    static void DisplayDailyMotivation()
+    {
+        string[] motivations =
+        {
+            "Small steps every day lead to big results!",
+            "Don't give up. Great things take time!",
+            "Believe in yourself and keep moving forward!",
+            "Every goal you complete is a victory!",
+            "Your future is created by what you do today!",
+            "Progress, not perfection!",
+            "You are stronger than your excuses!",
+            "Keep going! You are closer than you think!"
+        };
+
+        int day = DateTime.Today.DayOfYear;
+        int index = day % motivations.Length;
+
+        Console.WriteLine("\n********************************");
+        Console.WriteLine("       DAILY MOTIVATION");
+        Console.WriteLine("********************************");
+        Console.WriteLine(motivations[index]);
+        Console.WriteLine("********************************\n");
+    }
     static void Main(string[] args)
     {
         Menu menu = new Menu();
+        DisplayDailyMotivation();
         Goals goals = new Goals(new List<BaseGoal>(), "", 0);
         int response = 0;
         while (response != 6)

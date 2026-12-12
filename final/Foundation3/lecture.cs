@@ -9,11 +9,11 @@ public class Lecture:Event
         _speaker=speaker;
         _capacity=capacity;
     }
-    public override string GetFullDetails()
+    public string GetFullDetails()
     {
         return GetStandardDetails() + "\nSpeaker: " + _speaker + "\nCapacity: " + _capacity;
     }
-    public override string GetShortDescription()
+    public string GetShortDescription()
     {
         return "Title: " + GetTitle() + "\nDate: " + GetDate();
     }

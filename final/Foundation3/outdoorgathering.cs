@@ -7,11 +7,11 @@ public class OutdoorGathering:Event
     {
         _weather=weather;
     }
-    public override string GetFullDetails()
+    public string GetFullDetails()
     {
         return GetStandardDetails() + "\nWeather: " + _weather;
     }
-    public override string GetShortDescription()
+    public string GetShortDescription()
     {
         return "Title: " + GetTitle() + "\nDate: " + GetDate();
     }

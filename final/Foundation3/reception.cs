@@ -7,11 +7,11 @@ public class Reception:Event
     {
         _rsvpEmail=rsvpEmail;
     }
-    public override string GetFullDetails()
+    public string GetFullDetails()
     {
         return GetStandardDetails() + "\nEmail: " + _rsvpEmail;
     }
-    public override string GetShortDescription()
+    public string GetShortDescription()
     {
         return "Title: " + GetTitle() + "\nDate: " + GetDate();
     }

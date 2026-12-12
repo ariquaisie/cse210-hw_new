@@ -27,12 +27,4 @@ public class Event
     {
         return "Title: " + _title + "\nDescription: " + _description + "\nDate: " + _date + "\nTime: " + _time + "\nAddress: " + _address.GetAddress();
     }
-    public virtual string GetFullDetails()
-    {
-        return GetStandardDetails();
-    }
-    public virtual string GetShortDescription()
-    {
-        return "\nTitle: " + _title + "\nDate: " + _date;
-    }
 }
